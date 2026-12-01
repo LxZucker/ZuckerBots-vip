@@ -1,0 +1,25 @@
+[
+  {
+    "id": "mx44in9huzwh4q",
+    "type": "reply",
+    "command": "teste",
+    "response": "Funcionando",
+    "intervalMs": 1000,
+    "permission": "owner",
+    "repeatCount": 1
+  },
+  {
+    "id": "mx44oawtw65wqc",
+    "slot": 1,
+    "type": "store",
+    "command": "slot1",
+    "permission": "owner"
+  },
+  {
+    "id": "mx44ozda2ta4ee",
+    "slot": 1,
+    "type": "show",
+    "command": "oi",
+    "permission": "owner"
+  }
+]

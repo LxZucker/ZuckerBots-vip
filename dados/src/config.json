@@ -1,0 +1,20 @@
+{
+  "nomedono": "Dono",
+  "numerodono": "5513997703191",
+  "nomebot": "ZuckerBots",
+  "prefixo": "#",
+  "site_vex": "https://vexapi.com.br",
+  "apikey_vex": "SUA_KEY",
+  "github_ofc": "https://github.com/DevTokyoVx/zuckerbot",
+  "autor": "DevTokyoVx",
+  "repositorio": "zuckerbot",
+  "WA_WEB_VERSION": {
+    "aviso": "O bot agora usa a versão retornada por fetchLatestBaileysVersion() em connect.js. Este campo é legado.",
+    "value": [
+      2,
+      3000,
+      1034740716
+    ]
+  },
+  "globalMode": true
+}

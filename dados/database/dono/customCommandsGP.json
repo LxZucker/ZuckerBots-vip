@@ -1,0 +1,11 @@
+[
+  {
+    "id": "mx44m0ar7imejn",
+    "type": "reply",
+    "command": "farmar",
+    "response": "AURA🥶",
+    "intervalMs": 1000,
+    "permission": "owner",
+    "repeatCount": 1
+  }
+]

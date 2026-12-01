@@ -1,0 +1,20 @@
+{
+  "botPvEnabled": true,
+  "botGpEnabled": true,
+  "pvUnknownMessage": "Errou",
+  "gpUnknownMessage": "",
+  "pvOwnerCooldown": 1,
+  "pvUserCooldown": 1,
+  "gpOwnerCooldown": 1,
+  "gpUserCooldown": 1,
+  "gpAllGroups": false,
+  "gpSelectedGroups": [
+    "120363432726536569@g.us"
+  ],
+  "autoReplyEnabled": false,
+  "autoReplyMessage": "",
+  "autoReplyMode": "manual",
+  "autoReplyCommand": "",
+  "autoReplyCooldownMinutes": 60,
+  "autoReplyExcludedNumbers": []
+}

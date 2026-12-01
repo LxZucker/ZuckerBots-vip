@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "version": "10.11.44",
+  "entrypoint": "dados/src/connect.js"
+}

@@ -462,11 +462,20 @@ export async function installUpdatePackage(release) {
     throw new Error('Endereço de download inválido.');
   }
 
-  if (
-    parsedUrl.protocol !== 'https:' ||
-    parsedUrl.hostname !== 'khkjlodngoahevxkxswj.supabase.co'
-  ) {
-    throw new Error('O endereço de download não pertence ao Supabase oficial.');
+    if (parsedUrl.protocol !== 'https:') {
+    throw new Error('O endereço de download precisa usar HTTPS.');
+  }
+
+  const isSupabase =
+    parsedUrl.hostname === 'khkjlodngoahevxkxswj.supabase.co';
+
+  const isAdminDownload =
+    parsedUrl.hostname === 'zuckerbotadm.duckdns.org' &&
+    parsedUrl.port === '28443' &&
+    parsedUrl.pathname === '/api/admin';
+
+  if (!isSupabase && !isAdminDownload) {
+    throw new Error('O endereço de download não pertence aos servidores oficiais.');
   }
 
   if (!/^[a-f0-9]{64}$/.test(expectedHash)) {

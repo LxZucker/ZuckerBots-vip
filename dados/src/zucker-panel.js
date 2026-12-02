@@ -702,21 +702,25 @@ Object.assign(this, modeSettings, divulgacaoSettings);
         this.credentials.agentToken
       );
 
-      if (!result.updateAvailable || !result.release) return;
-      attemptedVersion = String(result.release.version || '');
+            const release = result.release && typeof result.release === 'object'
+        ? result.release
+        : result;
+
+      if (!result.updateAvailable || !release.version) return;
+      attemptedVersion = String(release.version || '');
 
       console.log('');
       console.log('========================================');
       console.log('[ZuckerBots] NOVA VERSÃO DISPONÍVEL!');
       console.log(`[ZuckerBots] Atual: ${packageData.version}`);
-      console.log(`[ZuckerBots] Nova: ${result.release.version}`);
-      if (result.release.releaseNotes) {
-        console.log(`[ZuckerBots] Novidades: ${result.release.releaseNotes}`);
+      console.log(`[ZuckerBots] Nova: ${release.version}`);
+      if (release.releaseNotes) {
+        console.log(`[ZuckerBots] Novidades: ${release.releaseNotes}`);
       }
       console.log('[ZuckerBots] Iniciando atualização automática...');
       console.log('========================================');
 
-      const installed = await installUpdatePackage(result.release);
+      const installed = await installUpdatePackage(release);
       if (!installed?.success) throw new Error('O instalador não confirmou a atualização.');
 
       await this.reportUpdate(attemptedVersion, 'success', 'Atualização instalada; reinicialização solicitada.');

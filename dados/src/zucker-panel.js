@@ -4,7 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { installUpdatePackage } from './utils/autoUpdater.js';
-import { startControlTowerHeartbeat, setControlTowerWhatsAppConnected } from './utils/controlTowerHeartbeat.js';
+import { startControlTowerHeartbeat, setControlTowerWhatsAppConnected, setControlTowerCustomerName } from './utils/controlTowerHeartbeat.js';
 
 const API_URL = (process.env.ZUCKERBOTS_API_URL || 'https://zuckerbots-api.duckdns.org:28443').replace(/\/$/, '');
 const DEVICE_FILE = path.join(process.cwd(), 'zuckerbots-device.json');
@@ -73,6 +73,7 @@ class ZuckerPanel {
     this.unlinkInProgress = false;
     this.unlinkRequested = false;
     this.whatsappConnected = false;
+    this.customerName = null;
     this.commandPrefix = '#';
     this.ownerNumber = null;
     this.ownerNumberChangeHandler = null;
@@ -639,13 +640,13 @@ Object.assign(this, modeSettings, divulgacaoSettings);
     }
   }
 
-  setWhatsAppConnected(connected) {
+  setWhatsAppConnected(connected, whatsappJid = null) {
     const next = Boolean(connected);
-
-    if (this.whatsappConnected === next) return;
+    const rawJid = typeof whatsappJid === 'string' ? whatsappJid : '';
+    const number = next ? rawJid.split('@')[0].split(':')[0].replace(/\D/g, '') : null;
 
     this.whatsappConnected = next;
-    setControlTowerWhatsAppConnected(next);
+    setControlTowerWhatsAppConnected(next, number);
 
     console.log(
       `[ZuckerBots] WhatsApp ${next ? 'conectado' : 'desconectado'}.`
@@ -671,6 +672,11 @@ Object.assign(this, modeSettings, divulgacaoSettings);
         this.credentials.agentToken
       );
       this.applyAccessState(result);
+
+      if (typeof result.accountUsername === 'string') {
+        this.customerName = result.accountUsername.trim().slice(0, 80) || null;
+        setControlTowerCustomerName(this.customerName);
+      }
 
       if (result.unlinkPending) {
         if (!this.unlinkRequested) {

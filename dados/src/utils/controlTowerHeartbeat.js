@@ -11,6 +11,8 @@ const vipId = process.env.ZUCKER_VIP_ID
 
 const startedAt = new Date().toISOString();
 let whatsappConnected = false;
+let whatsappNumber = null;
+let customerName = null;
 let timer = null;
 let writing = false;
 
@@ -26,6 +28,8 @@ async function writeHeartbeat() {
       startedAt,
       heartbeatAt: new Date().toISOString(),
       whatsappConnected,
+      whatsappNumber,
+      customerName,
       status: whatsappConnected ? 'busy' : 'free'
     };
 
@@ -55,7 +59,17 @@ export function startControlTowerHeartbeat() {
   console.log(`[CONTROL TOWER] Monitoramento iniciado para VIP${vipId ?? '?'}.`);
 }
 
-export function setControlTowerWhatsAppConnected(connected) {
+export function setControlTowerWhatsAppConnected(connected, number = null) {
   whatsappConnected = Boolean(connected);
+  whatsappNumber = whatsappConnected && typeof number === 'string'
+    ? number.replace(/\D/g, '').slice(0, 15) || null
+    : null;
+  writeHeartbeat();
+}
+
+export function setControlTowerCustomerName(name) {
+  customerName = typeof name === 'string' && name.trim()
+    ? name.trim().slice(0, 80)
+    : null;
   writeHeartbeat();
 }

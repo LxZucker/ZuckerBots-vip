@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { installUpdatePackage } from './utils/autoUpdater.js';
+import { startControlTowerHeartbeat, setControlTowerWhatsAppConnected } from './utils/controlTowerHeartbeat.js';
 
 const API_URL = (process.env.ZUCKERBOTS_API_URL || 'https://zuckerbots-api.duckdns.org:28443').replace(/\/$/, '');
 const DEVICE_FILE = path.join(process.cwd(), 'zuckerbots-device.json');
@@ -102,6 +103,8 @@ this.divulgacaoEnabled = false;
 this.divulgacaoConfig = { sections: [] };
 this.divulgacaoCommands = [];
 this.divulgacaoUpdatedAt = null;
+
+    startControlTowerHeartbeat();
   }
 
   async request(endpoint, body, token = null) {
@@ -627,6 +630,7 @@ Object.assign(this, modeSettings, divulgacaoSettings);
     if (this.whatsappConnected === next) return;
 
     this.whatsappConnected = next;
+    setControlTowerWhatsAppConnected(next);
 
     console.log(
       `[ZuckerBots] WhatsApp ${next ? 'conectado' : 'desconectado'}.`
@@ -752,6 +756,7 @@ Object.assign(this, modeSettings, divulgacaoSettings);
   startRuntime(socket, authDir) {
     this.socket = socket;
     this.authDir = authDir;
+
 
     if (!this.heartbeatTimer) {
       this.heartbeatTimer = setInterval(

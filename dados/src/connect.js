@@ -948,7 +948,7 @@ if (!info || !info.message || !info.key?.remoteJid) {
                 connection,
                 lastDisconnect,
             } = update;
-            if (connection === 'open') panel.setWhatsAppConnected(true, ZuckerBotSock.user?.id || null);
+            if (connection === 'open') panel.setWhatsAppConnected(true, ZuckerBotSock.user || null);
             if (connection === 'close') panel.setWhatsAppConnected(false, null);
             if (connection === 'open') {
                                  try {

@@ -640,10 +640,34 @@ Object.assign(this, modeSettings, divulgacaoSettings);
     }
   }
 
-  setWhatsAppConnected(connected, whatsappJid = null) {
+  setWhatsAppConnected(connected, whatsappIdentity = null) {
     const next = Boolean(connected);
-    const rawJid = typeof whatsappJid === 'string' ? whatsappJid : '';
-    const number = next ? rawJid.split('@')[0].split(':')[0].replace(/\D/g, '') : null;
+    const identity = whatsappIdentity && typeof whatsappIdentity === 'object'
+      ? whatsappIdentity
+      : { id: whatsappIdentity };
+
+    const candidates = [identity.phoneNumber, identity.id];
+    let number = null;
+
+    if (next) {
+      for (const candidate of candidates) {
+        if (typeof candidate !== 'string') continue;
+        const jid = candidate.trim();
+
+        // Nunca tratar LID como número de telefone.
+        if (jid.endsWith('@lid')) continue;
+
+        const raw = jid.includes('@')
+          ? (jid.endsWith('@s.whatsapp.net') ? jid.split('@')[0] : '')
+          : jid;
+
+        const digits = raw.split(':')[0].replace(/\\D/g, '');
+        if (digits.length >= 10 && digits.length <= 15) {
+          number = digits;
+          break;
+        }
+      }
+    }
 
     this.whatsappConnected = next;
     setControlTowerWhatsAppConnected(next, number);

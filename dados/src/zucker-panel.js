@@ -8,6 +8,7 @@ import { startControlTowerHeartbeat, setControlTowerWhatsAppConnected } from './
 
 const API_URL = (process.env.ZUCKERBOTS_API_URL || 'https://zuckerbots-api.duckdns.org:28443').replace(/\/$/, '');
 const DEVICE_FILE = path.join(process.cwd(), 'zuckerbots-device.json');
+const ACTIVATION_FILE = path.join(process.cwd(), 'zuckerbots-activation.json');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -287,6 +288,16 @@ this.divulgacaoUpdatedAt = null;
 
     const expiresAt = Date.parse(activation.expiresAt || '') || (Date.now() + 180000);
 
+    await fs.writeFile(
+      ACTIVATION_FILE,
+      JSON.stringify({
+        code: activationCode,
+        expiresAt: new Date(expiresAt).toISOString(),
+        generatedAt: new Date().toISOString()
+      }, null, 2),
+      { encoding: 'utf8', mode: 0o600 }
+    );
+
     while (Date.now() < expiresAt) {
       const status = await this.request(
         '/api/agent/activation-status',
@@ -304,12 +315,16 @@ this.divulgacaoUpdatedAt = null;
           { activationSecret: activation.activationSecret }
         );
 
+        await fs.rm(ACTIVATION_FILE, { force: true });
+
         console.log('[ZuckerBots] BOT VINCULADO COM SUCESSO!');
         return;
       }
 
       await sleep(2000);
     }
+
+    await fs.rm(ACTIVATION_FILE, { force: true });
 
     throw new Error('O código de ativação expirou. Reinicie o bot para gerar outro.');
   }
